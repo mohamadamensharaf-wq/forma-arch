@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forma | Architecture, Interior Design & Fitout Dubai</title>
+<meta name="description" content="Forma is a Dubai-based architecture, interior design and fitout company. We design and build spaces shaped by clarity, craftsmanship and thoughtful design — from concept to completion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;1,200;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f5f2;
+    --warm-white: #f0ece6;
+    --black: #111110;
+    --dark: #1c1c1a;
+    --grey: #8a8680;
+    --light-grey: #c8c4bf;
+    --border: #e6e2dc;
+    --font: 'Jost', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor { position: fixed; width: 6px; height: 6px; background: var(--black); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.08s; }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(17,17,16,0.25); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.18s ease; }
+  .cursor.hover { transform: translate(-50%,-50%) scale(0); }
+  .cursor-ring.hover { width: 68px; height: 68px; border-color: rgba(17,17,16,0.1); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.8rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-logo img { height: 24px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 3.5rem; list-style: none; align-items: center; }
+  .nav-links a { color: var(--grey); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; font-weight: 300; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta { background: var(--black) !important; color: var(--white) !important; padding: 0.6rem 1.6rem !important; letter-spacing: 0.15em !important; }
+  .nav-cta:hover { opacity: 0.8; color: var(--white) !important; }
+
+  /* HERO — full width stretched image */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 5rem 5rem;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform: scale(1.0);
+    filter: brightness(0.62);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.65) 0%,
+      rgba(0,0,0,0.1) 50%,
+      transparent 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+    max-width: 700px;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 25px; height: 1px; background: rgba(255,255,255,0.4); }
+  .hero-title {
+    font-size: clamp(3rem, 6vw, 7rem);
+    font-weight: 200;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+  .hero-title em { font-style: italic; font-weight: 200; color: rgba(255,255,255,0.75); }
+  .hero-sub {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.55);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+  }
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    padding: 0.9rem 2.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: var(--font);
+    font-weight: 400;
+    transition: opacity 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 0.3rem;
+    transition: all 0.3s;
+    font-weight: 300;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+  /* hero scroll indicator */
+  .hero-scroll {
+    position: absolute;
+    bottom: 4rem;
+    right: 5rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.3s forwards;
+  }
+  .hero-scroll span { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.35); writing-mode: vertical-rl; font-weight: 300; }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* TICKER */
+  .ticker { background: var(--black); padding: 0.95rem 0; overflow: hidden; }
+  .ticker-track { display: flex; animation: ticker 30s linear infinite; white-space: nowrap; }
+  .ticker-item { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.28); padding: 0 2.5rem; flex-shrink: 0; font-weight: 300; }
+  .ticker-sep { color: rgba(255,255,255,0.12); flex-shrink: 0; font-size: 0.6rem; }
+  @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* SECTION COMMONS */
+  .section-label { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--grey); display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; font-weight: 300; }
+  .section-label::after { content:''; display:block; width:30px; height:1px; background:var(--light-grey); }
+  .section-title { font-size: clamp(2rem, 3.5vw, 3.8rem); font-weight: 200; line-height: 1.1; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; color: var(--grey); font-weight: 200; }
+  .btn-link { color: var(--black); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid var(--light-grey); padding-bottom: 0.3rem; transition: border-color 0.3s; font-weight: 300; }
+  .btn-link:hover { border-color: var(--black); }
+
+  /* ABOUT */
+  .about { padding: 9rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center; max-width: 1500px; margin: 0 auto; }
+  .about-text { font-size: 0.9rem; line-height: 2; color: var(--grey); margin-bottom: 1.4rem; font-weight: 300; letter-spacing: 0.01em; }
+  .about-stats { display: flex; gap: 3.5rem; margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+  .stat-num { font-size: 2.8rem; font-weight: 200; color: var(--black); line-height: 1; letter-spacing: -0.02em; }
+  .stat-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-grey); margin-top: 0.4rem; font-weight: 300; }
+  .about-imgs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 320px 200px; gap: 1rem; }
+  .about-img-main { grid-column: span 2; overflow: hidden; }
+  .about-img-main img, .about-img-sm img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.8s ease; }
+  .about-img-main:hover img, .about-img-sm:hover img { transform: scale(1.04); }
+  .about-img-sm { overflow: hidden; }
+
+  /* SERVICES */
+  .services { background: var(--off-white); padding: 9rem 5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .services-inner { max-width: 1500px; margin: 0 auto; }
+  .services-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); }
+  .svc-card { background: var(--off-white); padding: 3rem; position: relative; overflow: hidden; transition: background 0.3s; }
+  .svc-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--black); transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease; }
+  .svc-card:hover { background: var(--white); }
+  .svc-card:hover::after { transform: scaleX(1); }
+  .svc-num { font-size: 3.5rem; font-weight: 100; color: var(--border); line-height: 1; margin-bottom: 2rem; transition: color 0.3s; letter-spacing: -0.02em; }
+  .svc-card:hover .svc-num { color: var(--light-grey); }
+  .svc-name { font-size: 1.15rem; font-weight: 300; margin-bottom: 1.2rem; line-height: 1.3; letter-spacing: 0.01em; }
+  .svc-desc { font-size: 0.82rem; line-height: 1.95; color: var(--grey); font-weight: 300; letter-spacing: 0.01em; }
+
+  /* PROJECTS */
+  .projects { padding: 9rem 5rem; max-width: 1500px; margin: 0 auto; }
+  .projects-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+  .projects-grid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 500px 320px; gap: 1.2rem; }
+  .proj-card { position: relative; overflow: hidden; background: var(--warm-white); }
+  .proj-card:first-child { grid-row: span 2; }
+  .proj-img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.8s ease, filter 0.5s ease; filter: brightness(0.92); }
+  .proj-card:hover .proj-img { transform: scale(1.05); filter: brightness(0.65); }
+  .proj-overlay { position:absolute; inset:0; display:flex; align-items:flex-end; padding:2rem; }
+  .proj-info { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); padding: 1.2rem 1.5rem; transform: translateY(8px); opacity: 0; transition: all 0.4s ease; width: 100%; }
+  .proj-card:hover .proj-info { transform: translateY(0); opacity: 1; }
+  .proj-type { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grey); margin-bottom: 0.3rem; font-weight: 300; }
+  .proj-name { font-size: 1rem; font-weight: 300; color: var(--black); letter-spacing: 0.02em; }
+
+  /* GALLERY STRIP */
+  .strip { padding: 0 5rem 9rem; max-width: 1500px; margin: 0 auto; }
+  .strip-inner { display: grid; grid-template-columns: repeat(5,1fr); gap: 0.8rem; height: 200px; }
+  .strip-img { overflow: hidden; }
+  .strip-img img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.6s ease; filter: grayscale(10%); }
+  .strip-img:hover img { transform: scale(1.08); filter: grayscale(0%); }
+
+  /* PHILOSOPHY */
+  .philosophy { background: var(--black); color: var(--white); padding: 9rem 5rem; text-align: center; position: relative; overflow: hidden; }
+  .philosophy::before { content:'FORMA'; position:absolute; font-size:20vw; font-weight:100; color:rgba(255,255,255,0.03); top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; letter-spacing:0.2em; pointer-events:none; font-family:var(--font); }
+  .phil-quote { font-size: clamp(1.6rem, 2.8vw, 2.8rem); font-weight: 200; font-style: italic; line-height: 1.5; max-width: 800px; margin: 0 auto 2.5rem; color: rgba(255,255,255,0.8); position: relative; z-index: 1; letter-spacing: 0.01em; }
+  .phil-src { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.25); position: relative; z-index: 1; font-weight: 300; }
+
+  /* PROCESS */
+  .process { padding: 9rem 5rem; background: var(--off-white); border-top: 1px solid var(--border); }
+  .process-inner { max-width: 1500px; margin: 0 auto; }
+  .process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 5rem; border: 1px solid var(--border); }
+  .p-step { padding: 2.5rem; border-right: 1px solid var(--border); }
+  .p-step:last-child { border-right: none; }
+  .p-num { font-size: 3rem; font-weight: 100; color: var(--border); margin-bottom: 1.5rem; line-height: 1; letter-spacing: -0.02em; }
+  .p-name { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; color: var(--black); }
+  .p-desc { font-size: 0.82rem; line-height: 1.9; color: var(--grey); font-weight: 300; letter-spacing: 0.01em; }
+
+  /* CONTACT */
+  .contact { padding: 9rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; max-width: 1500px; margin: 0 auto; }
+  .contact-body { font-size: 0.9rem; line-height: 1.9; color: var(--grey); margin: 1.5rem 0 3rem; font-weight: 300; letter-spacing: 0.01em; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .cd-item { display: flex; flex-direction: column; gap: 0.3rem; }
+  .cd-label { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--light-grey); font-weight: 300; }
+  .cd-value { font-size: 0.9rem; color: var(--black); font-weight: 300; letter-spacing: 0.01em; }
+  .contact-form { display: flex; flex-direction: column; gap: 2rem; padding-top: 4rem; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .cf-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .cf-label { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); font-weight: 300; }
+  .cf-input, .cf-textarea { background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 0.75rem 0; font-family: var(--font); font-size: 0.9rem; font-weight: 300; color: var(--black); outline: none; transition: border-color 0.3s; width: 100%; letter-spacing: 0.01em; }
+  .cf-input::placeholder, .cf-textarea::placeholder { color: var(--light-grey); }
+  .cf-input:focus, .cf-textarea:focus { border-color: var(--black); }
+  .cf-textarea { resize: none; height: 90px; }
+  .cf-btn { align-self: flex-start; background: var(--black); color: var(--white); border: none; padding: 1rem 2.8rem; font-family: var(--font); font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 400; cursor: none; transition: opacity 0.3s; }
+  .cf-btn:hover { opacity: 0.8; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: var(--white); padding: 4rem 5rem 3rem; }
+  .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+  .footer-logo img { height: 20px; filter: invert(1); opacity: 0.55; }
+  .footer-nav { display: flex; gap: 2.5rem; list-style: none; }
+  .footer-nav a { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.3s; font-weight: 300; }
+  .footer-nav a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy, .footer-loc { font-size: 0.62rem; color: rgba(255,255,255,0.18); letter-spacing: 0.08em; font-weight: 300; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(35px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.up { opacity: 1; transform: translateY(0); }
+  .d1{transition-delay:0.1s;} .d2{transition-delay:0.2s;} .d3{transition-delay:0.3s;} .d4{transition-delay:0.4s;}
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 1.5rem 2rem; }
+    .hero { padding: 0 0 4rem 2rem; }
+    .about, .contact { grid-template-columns: 1fr; gap: 4rem; padding: 6rem 2rem; }
+    .services, .process { padding: 6rem 2rem; }
+    .projects, .strip { padding: 6rem 2rem 4rem; }
+    .projects-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .proj-card:first-child { grid-row: auto; height: 420px; }
+    .proj-card { height: 300px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .p-step:nth-child(2) { border-right: none; }
+    .p-step:nth-child(3), .p-step:nth-child(4) { border-top: 1px solid var(--border); }
+    .strip-inner { grid-template-columns: repeat(3,1fr); height: 150px; }
+    .footer-top, .footer-bottom { flex-direction: column; gap: 1.5rem; }
+    footer { padding: 3rem 2rem 2rem; text-align: center; }
+    .services-top, .projects-top { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .hero-scroll { display: none; }
+    .cf-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/m6L2D5MWr0i4Wj33/forma-black-C7Va1A7wDvIDEdcS.png" alt="Forma">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — full width stretched -->
+<section class="hero">
+  <img class="hero-img"
+    src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/m6L2D5MWr0i4Wj33/forma-company-profile-SFapkzly6rYqQ2I9.jpg"
+    alt="Forma Architecture Dubai">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Dubai · Architecture & Design</p>
+    <h1 class="hero-title">Design<br>built to<br><em>endure</em></h1>
+    <p class="hero-sub">Architecture, interior design and fitout — shaped by clarity, craftsmanship and thoughtful design from concept to completion.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Portfolio</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Architecture</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Interior Design</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Fitout</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Design & Build</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Residential</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Commercial</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Mixed-use</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Dubai</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Renovation</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Architecture</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Interior Design</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Fitout</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Design & Build</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Residential</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Commercial</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Mixed-use</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Dubai</span><span class="ticker-sep"> — </span>
+    <span class="ticker-item">Renovation</span><span class="ticker-sep"> — </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-label reveal">01 — About Forma</div>
+    <h2 class="section-title reveal">Architecture<br>as a <em>crafted</em><br>journey</h2>
+    <p class="about-text reveal" style="margin-top:2rem;">FORMA is a design and build company based in Dubai, shaping architecture through clarity, craftsmanship, and thoughtful design.</p>
+    <p class="about-text reveal">We carry forward Scandinavian values of simplicity, honesty, and refined craft — approaching every project as a carefully shaped journey from concept to completion.</p>
+    <p class="about-text reveal">Founded by architects with deep roots in the region, we bring both technical precision and genuine design intelligence to every space we create.</p>
+    <div class="about-stats reveal">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years in Dubai</div></div>
+      <div><div class="stat-num">20+</div><div class="stat-label">Projects</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">Founders</div></div>
+    </div>
+  </div>
+  <div class="about-imgs reveal d2">
+    <div class="about-img-main">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=2800,h=1828,fit=crop/m6L2D5MWr0i4Wj33/forma-company-profile-01-1RUN4vBD4e7fGYLy.jpg" alt="Forma project">
+    </div>
+    <div class="about-img-sm">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=553,fit=crop/m6L2D5MWr0i4Wj33/mr-0u9lQW5lGEYJI3mK.jpg" alt="Forma interior">
+    </div>
+    <div class="about-img-sm">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=405,fit=crop/m6L2D5MWr0i4Wj33/016-xzwK4oCUupm8slfK.jpg" alt="Forma design">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-top">
+      <div>
+        <div class="section-label reveal">02 — What We Do</div>
+        <h2 class="section-title reveal">Our <em>services</em></h2>
+      </div>
+      <a href="#contact" class="btn-link reveal">Start a project →</a>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <h3 class="svc-name">Architectural Design & Build</h3>
+        <p class="svc-desc">We deliver architecture as a complete journey — uniting concept development, design detailing, and construction within one company. From private villas to commercial spaces, every project is guided by design precision and built with exceptional care.</p>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-num">02</div>
+        <h3 class="svc-name">Interior Design & Fitout</h3>
+        <p class="svc-desc">We create interiors that carry the architectural language inward — thoughtful, functional, and emotionally engaging. Our fitout capabilities ensure every detail is executed with the same precision as the overall design vision.</p>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">03</div>
+        <h3 class="svc-name">Renovation & Transformation</h3>
+        <p class="svc-desc">We bring new life to existing structures through adaptive design, balancing innovation with respect for context and history. Each transformation reflects timeless design integrity and a deep understanding of detail and proportion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="projects-top">
+    <div>
+      <div class="section-label reveal">03 — Selected Work</div>
+      <h2 class="section-title reveal">Our <em>projects</em></h2>
+    </div>
+    <a href="https://forma-arch.ae/gallery" class="btn-link reveal">View all →</a>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card reveal">
+      <img class="proj-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1280,fit=crop/m6L2D5MWr0i4Wj33/private-villa---mr-alzayoudi-Ob5FJYCQFDvBNcF8.jpg" alt="Private Villa Al Zayoudi">
+      <div class="proj-overlay"><div class="proj-info"><div class="proj-type">Residential · Dubai</div><div class="proj-name">Private Villa — Al Zayoudi</div></div></div>
+    </div>
+    <div class="proj-card reveal d1">
+      <img class="proj-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=832,fit=crop/m6L2D5MWr0i4Wj33/014-Ci2bmr51VoheO6lP.jpg" alt="Interior Design">
+      <div class="proj-overlay"><div class="proj-info"><div class="proj-type">Interior Design · Dubai</div><div class="proj-name">Residential Interior</div></div></div>
+    </div>
+    <div class="proj-card reveal d2">
+      <img class="proj-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=405,fit=crop/m6L2D5MWr0i4Wj33/private-villa---mr02-hw9latmr8tO3Reav.jpg" alt="Private Villa">
+      <div class="proj-overlay"><div class="proj-info"><div class="proj-type">Residential · Dubai</div><div class="proj-name">Private Villa — Mr. 02</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-img reveal"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=405,fit=crop/m6L2D5MWr0i4Wj33/private-villa---mr-Gz0JziWtME0zdq7I.jpg" alt="project"></div>
+    <div class="strip-img reveal d1"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=405,fit=crop/m6L2D5MWr0i4Wj33/016-xzwK4oCUupm8slfK.jpg" alt="project"></div>
+    <div class="strip-img reveal d2"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=553,fit=crop/m6L2D5MWr0i4Wj33/mr-0u9lQW5lGEYJI3mK.jpg" alt="project"></div>
+    <div class="strip-img reveal d3"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=2800,h=1828,fit=crop/m6L2D5MWr0i4Wj33/forma-company-profile-01-1RUN4vBD4e7fGYLy.jpg" alt="project"></div>
+    <div class="strip-img reveal d4"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/m6L2D5MWr0i4Wj33/forma-company-profile-SFapkzly6rYqQ2I9.jpg" alt="project"></div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <p class="phil-quote reveal">"Architecture is not a fast product — it is a crafted journey shaped by time, trust, and thoughtful design."</p>
+  <p class="phil-src reveal d1">— Forma Collective · Dubai</p>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="section-label reveal">04 — How We Work</div>
+    <h2 class="section-title reveal">The <em>process</em></h2>
+    <div class="process-steps">
+      <div class="p-step reveal"><div class="p-num">01</div><div class="p-name">Consultation</div><p class="p-desc">We begin by listening — understanding your vision, needs, and the story you want your space to tell.</p></div>
+      <div class="p-step reveal d1"><div class="p-num">02</div><div class="p-name">Concept Design</div><p class="p-desc">We develop a strong design concept grounded in clarity, context, and your brief — from first sketches to refined drawings.</p></div>
+      <div class="p-step reveal d2"><div class="p-num">03</div><div class="p-name">Design Development</div><p class="p-desc">Every detail is refined — materials, proportions, light. Full technical documentation ready for execution.</p></div>
+      <div class="p-step reveal d3"><div class="p-num">04</div><div class="p-name">Build & Delivery</div><p class="p-desc">We oversee every stage of construction and fitout, ensuring the built result matches the designed vision precisely.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="section-label reveal">05 — Contact</div>
+    <h2 class="section-title reveal">Let's shape<br>something<br><em>together</em></h2>
+    <p class="contact-body reveal">Tell us about your project and we'll get back to you within 24 hours.</p>
+    <div class="contact-details reveal">
+      <div class="cd-item"><span class="cd-label">Email</span><span class="cd-value">info@forma-arch.ae</span></div>
+      <div class="cd-item"><span class="cd-label">Phone</span><span class="cd-value">+971 04 570 2847</span></div>
+      <div class="cd-item"><span class="cd-label">Studio</span><span class="cd-value">207 Binghatti Azure, JVC, Dubai</span></div>
+      <div class="cd-item"><span class="cd-label">Hours</span><span class="cd-value">Sunday – Thursday · 9AM – 6PM</span></div>
+    </div>
+  </div>
+  <div class="contact-form reveal d2">
+    <div class="cf-row">
+      <div class="cf-group"><label class="cf-label">First Name</label><input class="cf-input" type="text" placeholder="Mohammed"></div>
+      <div class="cf-group"><label class="cf-label">Last Name</label><input class="cf-input" type="text" placeholder="Al Rashid"></div>
+    </div>
+    <div class="cf-group"><label class="cf-label">Email</label><input class="cf-input" type="email" placeholder="you@example.com"></div>
+    <div class="cf-group"><label class="cf-label">Project Type</label><input class="cf-input" type="text" placeholder="Residential / Commercial / Fitout"></div>
+    <div class="cf-group"><label class="cf-label">Your Vision</label><textarea class="cf-textarea" placeholder="Brief description of your project and timeline..."></textarea></div>
+    <button class="cf-btn">Send Inquiry</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/m6L2D5MWr0i4Wj33/forma-black-C7Va1A7wDvIDEdcS.png" alt="Forma">
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="https://forma-arch.ae/gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Forma Collective. All rights reserved.</p>
+    <p class="footer-loc">207 Binghatti Azure, JVC, Dubai, UAE</p>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.proj-card,.svc-card,.strip-img').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');ring.classList.add('hover');});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');ring.classList.remove('hover');});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('up');}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
